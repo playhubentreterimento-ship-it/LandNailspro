@@ -186,52 +186,64 @@ export const ClientBentoGrid: React.FC = () => {
                 Guarde fotos de cada manutenção para comprovar a evolução da lâmina natural da cliente.
               </p>
 
-              {/* Slider de Comparação Antes / Depois com Placeholders Gráficos Rosé */}
-              <div className="relative h-56 rounded-2xl overflow-hidden border border-magenta/20 select-none">
+              {/* Slider de Comparação Antes / Depois com Fotos Reais */}
+              <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-magenta/20 select-none shadow-inner">
                 {/* Lado "Depois" (Fundo completo) */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-rose-light via-blush to-white flex flex-col justify-center items-center text-center p-4">
-                  <span className="text-xs uppercase tracking-widest font-bold text-magenta bg-white/80 px-3 py-1 rounded-full border border-magenta/20 shadow-xs mb-2">
+                <div className="absolute inset-0">
+                  <img
+                    src="/galeria/unha-depois.jpg"
+                    alt="Depois: Resultado Final com Alongamento"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-plum/60 via-transparent to-black/20 pointer-events-none" />
+                  <span className="absolute top-3 right-3 text-[10px] sm:text-xs uppercase tracking-wider font-bold text-white bg-plum/85 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20 shadow-xs">
                     Depois (Resultado Final)
                   </span>
-                  <div className="w-16 h-16 rounded-full bg-white/70 border-2 border-magenta/30 flex items-center justify-center text-magenta">
-                    <Sparkles className="w-8 h-8 text-gold" />
+                  <div className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-lg shadow-sm border border-magenta/20">
+                    <Sparkles className="w-3.5 h-3.5 text-gold" />
+                    <span className="text-[11px] font-serif font-bold text-plum">
+                      Estrutura & Ponto de Tensão
+                    </span>
                   </div>
-                  <span className="text-xs font-serif font-bold text-plum mt-2">
-                    Estrutura Perfeita & Ponto de Tensão
-                  </span>
                 </div>
 
-                {/* Lado "Antes" (Cortado pela posição do slider) */}
+                {/* Lado "Antes" (Cortado pela posição do slider com clip-path) */}
                 <div
-                  className="absolute inset-0 bg-gradient-to-tr from-[#E6D5D8] via-[#DAC1C6] to-[#CFB2B8] flex flex-col justify-center items-center text-center p-4 overflow-hidden border-r-2 border-white shadow-xl"
-                  style={{ width: `${sliderPos}%` }}
+                  className="absolute inset-0 overflow-hidden"
+                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                 >
-                  <span className="text-xs uppercase tracking-widest font-bold text-muted bg-white/80 px-3 py-1 rounded-full shadow-xs mb-2 whitespace-nowrap">
+                  <img
+                    src="/galeria/unha-antes.jpg"
+                    alt="Antes: Chegada com Unha Natural"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+                  <span className="absolute top-3 left-3 text-[10px] sm:text-xs uppercase tracking-wider font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20 shadow-xs whitespace-nowrap">
                     Antes (Chegada)
                   </span>
-                  <div className="w-16 h-16 rounded-full bg-white/40 flex items-center justify-center text-muted">
-                    <History className="w-8 h-8 opacity-70" />
+                  <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg shadow-sm border border-white/20">
+                    <History className="w-3.5 h-3.5 text-white/80" />
+                    <span className="text-[11px] font-serif font-bold text-white whitespace-nowrap">
+                      Lâmina Natural
+                    </span>
                   </div>
-                  <span className="text-xs font-serif font-bold text-plum/70 mt-2 whitespace-nowrap">
-                    Crescimento de 28 dias
-                  </span>
                 </div>
 
                 {/* Linha e Alça Arrastável */}
                 <div
-                  className="absolute top-0 bottom-0 w-0.5 bg-white z-10 cursor-ew-resize flex items-center justify-center"
+                  className="absolute top-0 bottom-0 w-0.5 bg-white z-10 cursor-ew-resize flex items-center justify-center -translate-x-1/2 pointer-events-none shadow-[0_0_8px_rgba(0,0,0,0.4)]"
                   style={{ left: `${sliderPos}%` }}
                 >
-                  <div className="w-8 h-8 rounded-full bg-white text-magenta shadow-lg flex items-center justify-center border border-magenta/20">
-                    <Sliders className="w-4 h-4" />
+                  <div className="w-8 h-8 rounded-full bg-white text-magenta shadow-xl flex items-center justify-center border-2 border-magenta/40">
+                    <Sliders className="w-4 h-4 text-magenta" />
                   </div>
                 </div>
 
                 {/* Input de Range Transparente por cima para facilitar arraste no mobile */}
                 <input
                   type="range"
-                  min="5"
-                  max="95"
+                  min="0"
+                  max="100"
                   value={sliderPos}
                   onChange={(e) => setSliderPos(parseInt(e.target.value, 10))}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20"
